@@ -1,6 +1,3 @@
-"use client";
-
-import { useState } from "react";
 import { cn } from "@/lib/utils";
 
 interface BrandLogoProps {
@@ -9,28 +6,6 @@ interface BrandLogoProps {
 }
 
 export function BrandLogo({ variant = "light", className }: BrandLogoProps) {
-  const [imgFailed, setImgFailed] = useState(false);
-
-  if (!imgFailed) {
-    return (
-      <span
-        className={cn(
-          "inline-flex items-center shrink-0",
-          variant === "dark" && "bg-white rounded-lg px-3 py-1.5 shadow-sm",
-          className
-        )}
-      >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/logo.png"
-          alt="Injaz Technology Limited"
-          onError={() => setImgFailed(true)}
-          className="h-9 sm:h-10 w-auto object-contain"
-        />
-      </span>
-    );
-  }
-
   return (
     <span
       className={cn(
@@ -38,6 +13,7 @@ export function BrandLogo({ variant = "light", className }: BrandLogoProps) {
         variant === "dark" && "bg-white rounded-lg px-3 py-1.5 shadow-sm",
         className
       )}
+      aria-label="Injaz Technology Limited"
     >
       <svg
         width="34"
